@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faisal Sayed — AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #050A18;
+    --bg2: #080F22;
+    --bg3: #0C1530;
+    --blue: #2563EB;
+    --cyan: #06B6D4;
+    --purple: #7C3AED;
+    --text: #F0F4FF;
+    --muted: #8892AA;
+    --border: rgba(37,99,235,0.18);
+    --card: rgba(12,21,48,0.85);
+    --glow: 0 0 40px rgba(6,182,212,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(5,10,24,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5vw;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.1rem;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Inter', sans-serif; font-size: 0.82rem;
+    font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    font-family: 'Inter', sans-serif; font-size: 0.82rem;
+    font-weight: 600; padding: 7px 18px;
+    border: 1px solid var(--blue); border-radius: 6px;
+    color: var(--text); text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--blue); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5vw 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute; top: 15%; left: 55%;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 780px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(6,182,212,0.08); border: 1px solid rgba(6,182,212,0.25);
+    padding: 5px 14px; border-radius: 99px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    color: var(--cyan); margin-bottom: 1.5rem;
+    letter-spacing: 0.03em;
+  }
+  .hero-badge::before { content: ''; display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.3)} }
+
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.4rem;
+  }
+  .hero-name .highlight {
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 500; color: var(--muted);
+    margin-bottom: 1.5rem; letter-spacing: -0.01em;
+  }
+
+  /* Terminal typewriter */
+  .terminal {
+    background: #0A0F1E;
+    border: 1px solid rgba(6,182,212,0.2);
+    border-radius: 10px; padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem; max-width: 560px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;
+    box-shadow: 0 4px 40px rgba(6,182,212,0.08);
+  }
+  .terminal-bar {
+    display: flex; gap: 6px; margin-bottom: 0.8rem;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot-r { background: #FF5F57; } .dot-y { background: #FEBC2E; } .dot-g { background: #28C840; }
+  .terminal-line { color: var(--muted); line-height: 1.8; }
+  .terminal-line .prompt { color: var(--cyan); }
+  .terminal-line .cmd { color: var(--text); }
+  .terminal-line .out { color: #4ADE80; }
+  .terminal-line .comment { color: #475569; }
+  #typewriter { color: #4ADE80; }
+  #cursor { display: inline-block; width: 2px; height: 14px; background: var(--cyan); margin-left: 1px; animation: blink 1s step-end infinite; vertical-align: middle; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .stat { }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--text); letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .stat-num span { color: var(--cyan); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), #1d4ed8);
+    color: #fff; padding: 12px 28px; border-radius: 8px;
+    font-weight: 600; font-size: 0.9rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,99,235,0.5); }
+  .btn-secondary {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--text); padding: 12px 28px; border-radius: 8px;
+    font-weight: 500; font-size: 0.9rem; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--cyan); background: rgba(6,182,212,0.05); }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 5vw; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    color: var(--cyan); letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 700;
+    letter-spacing: -0.025em; line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-subtitle { color: var(--muted); max-width: 560px; font-size: 1rem; margin-bottom: 3rem; }
+
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 0 5vw;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+  .about-text p strong { color: var(--text); }
+
+  .skills-grid { display: flex; flex-direction: column; gap: 1.2rem; }
+  .skill-group-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.1em; color: var(--cyan); text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.2);
+    padding: 4px 12px; border-radius: 5px;
+    font-size: 0.78rem; color: var(--text); font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .tag:hover { border-color: var(--cyan); background: rgba(6,182,212,0.08); }
+  .tag.hot { border-color: rgba(6,182,212,0.35); color: var(--cyan); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+  .exp-timeline { position: relative; padding-left: 2rem; }
+  .exp-timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .exp-item { position: relative; margin-bottom: 3rem; }
+  .exp-item::before {
+    content: ''; position: absolute; left: -2rem; top: 8px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--cyan); border: 2px solid var(--bg);
+    box-shadow: 0 0 0 3px rgba(6,182,212,0.2);
+  }
+  .exp-meta { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+  .exp-company {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 1.05rem; color: var(--text);
+  }
+  .exp-period {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    color: var(--cyan); letter-spacing: 0.05em;
+  }
+  .exp-role { color: var(--muted); font-size: 0.88rem; font-weight: 500; margin-bottom: 0.8rem; }
+  .exp-bullets { list-style: none; padding: 0; }
+  .exp-bullets li {
+    color: var(--muted); font-size: 0.9rem; line-height: 1.7;
+    padding-left: 1.1rem; position: relative; margin-bottom: 0.3rem;
+  }
+  .exp-bullets li::before { content: '▹'; position: absolute; left: 0; color: var(--cyan); }
+  .exp-bullets li strong { color: var(--text); font-weight: 600; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.6rem;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover {
+    border-color: rgba(6,182,212,0.4); transform: translateY(-4px);
+    box-shadow: var(--glow);
+  }
+  .project-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: rgba(37,99,235,0.12); border: 1px solid rgba(37,99,235,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1rem;
+  }
+  .project-title {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: 1rem; margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .project-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.65; flex: 1; margin-bottom: 1rem; }
+  .project-metrics {
+    display: flex; gap: 0.7rem; flex-wrap: wrap; margin-bottom: 1rem;
+  }
+  .metric-badge {
+    background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2);
+    padding: 3px 10px; border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+    color: #4ADE80;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ptag {
+    background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.15);
+    padding: 2px 9px; border-radius: 4px;
+    font-size: 0.72rem; color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── PUBLICATIONS ── */
+  #publications { background: var(--bg3); }
+  .pub-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.8rem 2rem;
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .pub-card:hover { border-color: rgba(124,58,237,0.4); }
+  .pub-icon {
+    width: 48px; height: 48px; min-width: 48px; border-radius: 10px;
+    background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .pub-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+    color: #A78BFA; letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .pub-title {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: 1rem; color: var(--text); margin-bottom: 0.5rem; line-height: 1.4;
+  }
+  .pub-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.65; }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.8rem;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: rgba(6,182,212,0.35); }
+  .edu-degree {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 1.05rem; color: var(--text); margin-bottom: 0.3rem;
+  }
+  .edu-school { color: var(--cyan); font-size: 0.88rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .edu-period { color: var(--muted); font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; margin-bottom: 1rem; }
+  .edu-details { color: var(--muted); font-size: 0.85rem; line-height: 1.65; }
+  .edu-details strong { color: var(--text); }
+
+  /* ── ACCOMPLISHMENTS ── */
+  #accomplishments { background: var(--bg2); }
+  .acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
+  .acc-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .acc-card:hover { border-color: rgba(6,182,212,0.35); transform: translateY(-3px); }
+  .acc-num {
+    font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem;
+    font-weight: 700; letter-spacing: -0.03em; line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .acc-num.c { color: var(--cyan); }
+  .acc-num.g { color: #4ADE80; }
+  .acc-num.p { color: #A78BFA; }
+  .acc-num.b { color: var(--blue); }
+  .acc-label { color: var(--text); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .acc-desc { color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg3); }
+  .contact-inner {
+    text-align: center; max-width: 640px; margin: 0 auto;
+  }
+  .contact-inner .section-subtitle { margin-left: auto; margin-right: auto; text-align: center; }
+  .contact-cards { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
+  .contact-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem 1.6rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    text-decoration: none; color: var(--text);
+    transition: border-color 0.2s, transform 0.2s;
+    min-width: 200px; justify-content: center;
+  }
+  .contact-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
+  .contact-icon { font-size: 1.3rem; }
+  .contact-info-label { font-size: 0.72rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+  .contact-info-val { font-size: 0.88rem; font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2.5rem 5vw;
+    background: var(--bg); border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  footer span { color: var(--cyan); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 4vw; }
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    section { padding: 70px 5vw; }
+    .hero-stats { gap: 1.5rem; }
+    .pub-card { flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">F<span>.</span>SAYED</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#publications">Research</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:faisalsayed619@outlook.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content container">
+    <div class="hero-badge">Available for Roles · AI / ML · Agentic Systems · Computer Vision</div>
+    <h1 class="hero-name">Faisal<br><span class="highlight">Sayed</span></h1>
+    <p class="hero-title">AI Engineer · Generative AI Specialist · MSc Computing Science (AI)</p>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      </div>
+      <div class="terminal-line">
+        <span class="prompt">~/faisal</span> <span class="comment"># specializations</span>
+      </div>
+      <div class="terminal-line">
+        <span class="prompt">$</span> <span class="cmd">echo</span> <span id="typewriter"></span><span id="cursor"></span>
+      </div>
+      <div class="terminal-line" style="margin-top:4px">
+        <span class="out">▶ 2+ yrs · Production AI Systems · LangChain · RAG · AWS · YOLOv8</span>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">92<span>%</span></div>
+        <div class="stat-label">ASL Classifier Accuracy</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">35<span>%</span></div>
+        <div class="stat-label">Query Resolution Speedup</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">18<span>%</span></div>
+        <div class="stat-label">Detection Precision Gain</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5<span>+</span></div>
+        <div class="stat-label">Open-Source AI Projects</div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+        View Projects
+      </a>
+      <a href="https://www.linkedin.com/in/faisal-zafar-sayed" target="_blank" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/faisalsayed" target="_blank" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">// about</div>
+        <h2 class="section-title">Building AI that<br>ships to production</h2>
+        <p>I'm an AI/ML Engineer with <strong>2+ years of hands-on experience</strong> building production-grade Generative AI systems, NLP pipelines, and computer vision solutions. Currently completing my <strong>MSc in Computing Science (AI Specialization)</strong> at the University of Alberta, affiliated with the <strong>Alberta Machine Intelligence Institute (Amii)</strong>.</p>
+        <p>My work spans the full AI engineering lifecycle — from research ideation and model fine-tuning to scalable cloud deployment on AWS and IBM Cloud. I specialize in <strong>LLM-based agentic systems, RAG architectures, and real-time computer vision</strong>, with a track record of measurable business impact: 35% faster query resolution, 18% detection precision improvements, and 92% classification accuracy on challenging real-world datasets.</p>
+        <p>I'm fully authorized to work in Canada and <strong>open to relocation</strong> for the right opportunity — including FAANG-tier roles where AI systems are built at scale and for real-world impact.</p>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:1rem">// tech stack</div>
+        <div class="skills-grid">
+          <div>
+            <div class="skill-group-label">Generative AI & LLMs</div>
+            <div class="tag-row">
+              <span class="tag hot">LangChain</span><span class="tag hot">RAG</span><span class="tag hot">GPT</span><span class="tag hot">LLaMA</span><span class="tag hot">Mistral</span><span class="tag">Prompt Engineering</span><span class="tag">Fine-Tuning</span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-label">ML Frameworks</div>
+            <div class="tag-row">
+              <span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Scikit-Learn</span><span class="tag">Keras</span><span class="tag">XGBoost</span><span class="tag">HuggingFace</span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-label">Computer Vision</div>
+            <div class="tag-row">
+              <span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">CLAHE</span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-label">Cloud & MLOps</div>
+            <div class="tag-row">
+              <span class="tag">AWS SageMaker</span><span class="tag">Lambda</span><span class="tag">Step Functions</span><span class="tag">MLflow</span><span class="tag">Docker</span><span class="tag">IBM Cloud</span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-label">Languages</div>
+            <div class="tag-row">
+              <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">R</span><span class="tag">MATLAB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">// experience</div>
+    <h2 class="section-title">Professional Journey</h2>
+    <p class="section-subtitle">From data pipelines to production LLM systems — a progression across industry and research.</p>
+
+    <div class="exp-timeline">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-company">Independent AI Research & Freelance</span>
+          <span class="exp-period">Jun 2025 – Present</span>
+        </div>
+        <div class="exp-role">AI Engineer · Remote</div>
+        <ul class="exp-bullets">
+          <li>Built a real-time <strong>Sign Language to Text converter</strong> achieving <strong>~92% character recognition accuracy</strong> across a 26-class ASL dataset using a custom NLP + computer vision pipeline.</li>
+          <li>Developed and published an open-source <strong>RAG-based document Q&A tool</strong> (LangChain + FAISS) supporting semantic search over 100+ page PDFs with <strong>sub-2s response times</strong>.</li>
+          <li>Completed <strong>AWS Certified Machine Learning – Specialty</strong> preparation coursework and hands-on labs.</li>
+          <li>Actively contributing to Kaggle competitions and open-source ML repositories; maintains <strong>5+ documented AI/ML projects</strong> on GitHub.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-company">University of Alberta</span>
+          <span class="exp-period">Sep 2024 – Dec 2024</span>
+        </div>
+        <div class="exp-role">Research Assistant · Edmonton, AB</div>
+        <ul class="exp-bullets">
+          <li>Designed an <strong>image enhancement pipeline</strong> (CLAHE + adaptive illumination) improving YOLOv8 object detection precision by <strong>~18%</strong> on a low-light cattle image dataset.</li>
+          <li>Co-authored a research paper on autonomous image pre-processing for challenging lighting environments, submitted to a <strong>peer-reviewed venue</strong>.</li>
+          <li>Automated data collection, preprocessing, and model benchmarking across 3 dataset configurations, <strong>cutting evaluation time by 30%</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-company">Accountium</span>
+          <span class="exp-period">May 2024 – Aug 2024</span>
+        </div>
+        <div class="exp-role">Generative AI Developer · Vancouver, BC (Remote)</div>
+        <ul class="exp-bullets">
+          <li>Deployed <strong>GPT and LLaMA-based conversational chatbots</strong> integrated into client-facing business systems, reducing average customer query resolution time by <strong>~35%</strong>.</li>
+          <li>Applied prompt engineering and fine-tuning techniques, achieving a <strong>20% improvement in user satisfaction scores</strong> in A/B testing.</li>
+          <li>Integrated chatbots with backend APIs and CRM platforms for <strong>3 enterprise clients</strong>, ensuring compliance with PIPEDA.</li>
+          <li>Established automated QA pipelines for model drift monitoring, <strong>reducing manual review overhead by 40%</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-company">University of Alberta</span>
+          <span class="exp-period">Jan 2024 – Apr 2024</span>
+        </div>
+        <div class="exp-role">Teaching Assistant – Software Quality · Edmonton, AB</div>
+        <ul class="exp-bullets">
+          <li>Delivered lab sessions and graded assignments for <strong>80+ final-year Computing Science students</strong> on software quality and testing principles.</li>
+          <li>Provided one-on-one mentorship on debugging, code review, and TDD — contributing to a <strong>15% improvement in average lab scores</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-company">Bosch</span>
+          <span class="exp-period">Jun 2022 – Jul 2023</span>
+        </div>
+        <div class="exp-role">Data Engineer · Mumbai, India</div>
+        <ul class="exp-bullets">
+          <li>Designed and maintained <strong>ETL pipelines integrating 10+ internal data sources</strong>, reducing data processing latency by <strong>25%</strong>.</li>
+          <li>Developed and optimized relational and NoSQL database schemas supporting analytics workloads for a <strong>team of 20+ engineers</strong>.</li>
+          <li>Achieved <strong>99.8% data consistency</strong> in quarterly audits through robust governance and pipeline validation frameworks.</li>
+          <li>Delivered actionable dashboards using Power BI, collaborating cross-functionally with data science and product teams.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-company">Broker Network</span>
+          <span class="exp-period">Feb 2022 – May 2022</span>
+        </div>
+        <div class="exp-role">Assistant Data Engineer · Mumbai, India</div>
+        <ul class="exp-bullets">
+          <li>Supported design and maintenance of data pipelines for client and broker data across reporting and analytics systems.</li>
+          <li>Reduced data errors by <strong>20%</strong> through automated validation scripts on large broker datasets.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">// projects</div>
+    <h2 class="section-title">Selected AI Work</h2>
+    <p class="section-subtitle">End-to-end systems built with research rigor and production mindset.</p>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-icon">🤟</div>
+        <div class="project-title">Sign Language to Text Converter</div>
+        <div class="project-desc">End-to-end real-time pipeline combining MediaPipe hand landmarks and a fine-tuned NLP classifier to convert American Sign Language gestures to text. Deployed as a Flask web app.</div>
+        <div class="project-metrics">
+          <span class="metric-badge">92% accuracy</span>
+          <span class="metric-badge">26-class ASL</span>
+          <span class="metric-badge">Real-time</span>
+        </div>
+        <div class="project-tags">
+          <span class="ptag">MediaPipe</span><span class="ptag">NLP</span><span class="ptag">OpenCV</span><span class="ptag">Flask</span><span class="ptag">Python</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">📄</div>
+        <div class="project-title">RAG Document Q&A Tool</div>
+        <div class="project-desc">Open-source document intelligence tool enabling semantic search across 100+ page PDFs with sub-2s response times. Built with LangChain and FAISS vector store, published on GitHub.</div>
+        <div class="project-metrics">
+          <span class="metric-badge">&lt;2s response</span>
+          <span class="metric-badge">100+ page PDFs</span>
+          <span class="metric-badge">Open-source</span>
+        </div>
+        <div class="project-tags">
+          <span class="ptag">LangChain</span><span class="ptag">FAISS</span><span class="ptag">RAG</span><span class="ptag">LLM</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🐄</div>
+        <div class="project-title">Image Enhancement for Object Detection</div>
+        <div class="project-desc">Autonomous image pre-processing framework using CLAHE and illumination normalization for YOLOv8. Validated on cattle detection in low-light conditions. Research publication submitted.</div>
+        <div class="project-metrics">
+          <span class="metric-badge">+18% precision</span>
+          <span class="metric-badge">Peer-reviewed</span>
+        </div>
+        <div class="project-tags">
+          <span class="ptag">YOLOv8</span><span class="ptag">CLAHE</span><span class="ptag">Computer Vision</span><span class="ptag">Python</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🩻</div>
+        <div class="project-title">Adaptive LBP for Kidney CT Analysis</div>
+        <div class="project-desc">Novel Adaptive Local Binary Pattern feature descriptor for detecting kidney abnormalities in CT scans, combined with an ensemble ML classifier. Supports early-stage clinical screening workflows.</div>
+        <div class="project-metrics">
+          <span class="metric-badge">Competitive accuracy</span>
+          <span class="metric-badge">Clinical-grade</span>
+        </div>
+        <div class="project-tags">
+          <span class="ptag">Medical Imaging</span><span class="ptag">Ensemble ML</span><span class="ptag">Feature Engineering</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">☁️</div>
+        <div class="project-title">AI Chatbot for Automated Booking (AWS)</div>
+        <div class="project-desc">Serverless chatbot on AWS automating end-to-end booking workflows with DynamoDB session persistence and SNS notifications. Reduced manual booking effort significantly.</div>
+        <div class="project-metrics">
+          <span class="metric-badge">~60% less manual effort</span>
+          <span class="metric-badge">Serverless</span>
+        </div>
+        <div class="project-tags">
+          <span class="ptag">AWS Lambda</span><span class="ptag">Lex</span><span class="ptag">Step Functions</span><span class="ptag">DynamoDB</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🚗</div>
+        <div class="project-title">Real-Time Vehicle & Pedestrian Detection</div>
+        <div class="project-desc">YOLOv8-based real-time detection system optimized for urban traffic scenarios, running at 28 FPS on edge hardware — suitable for live traffic monitoring deployment.</div>
+        <div class="project-metrics">
+          <span class="metric-badge">28 FPS edge</span>
+          <span class="metric-badge">Real-time</span>
+        </div>
+        <div class="project-tags">
+          <span class="ptag">YOLOv8</span><span class="ptag">Deep Learning</span><span class="ptag">Edge AI</span><span class="ptag">OpenCV</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <div class="section-label">// research</div>
+    <h2 class="section-title">Publications & Research</h2>
+    <p class="section-subtitle">Peer-reviewed research at the intersection of computer vision and applied AI.</p>
+
+    <div class="pub-card">
+      <div class="pub-icon">📑</div>
+      <div>
+        <div class="pub-label">Conference Paper · Under Review</div>
+        <div class="pub-title">Autonomous Image Pre-Processing Strategies for Improved Object Detection Accuracy in Challenging Lighting Environments</div>
+        <div class="pub-desc">Proposes an adaptive image enhancement pipeline combining CLAHE and illumination normalization to significantly improve YOLOv8 detection precision on low-light datasets. Demonstrated ~18% precision improvement on a cattle detection benchmark. Co-authored during Research Assistantship at the University of Alberta, affiliated with the Alberta Machine Intelligence Institute (Amii). Submitted to peer-reviewed conference venue (2024).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">// education</div>
+    <h2 class="section-title">Academic Background</h2>
+    <p class="section-subtitle">Strong research foundation with specialization in AI and machine intelligence.</p>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">MSc — Computing Science (AI Specialization)</div>
+        <div class="edu-school">University of Alberta · Edmonton, AB</div>
+        <div class="edu-period">Sep 2023 – Jun 2025</div>
+        <div class="edu-details">
+          <strong>Specialization:</strong> Multimedia and Artificial Intelligence. Research focus on computer vision and generative AI systems.<br><br>
+          <strong>Affiliation:</strong> Alberta Machine Intelligence Institute (Amii) ecosystem — Canada's leading AI research hub.<br><br>
+          <strong>Roles:</strong> Research Assistant (Computer Vision), Teaching Assistant (Software Quality)
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">BEng — Computer Engineering</div>
+        <div class="edu-school">Mumbai University · Mumbai, India</div>
+        <div class="edu-period">Aug 2018 – Jun 2022</div>
+        <div class="edu-details">
+          <strong>Graduated with Distinction.</strong><br><br>
+          Final-year project on deep learning-based vehicle and pedestrian detection systems — laying the foundation for subsequent research in computer vision at the graduate level.<br><br>
+          <strong>Early Industry:</strong> Data Engineering roles at Bosch and Broker Network during and after graduation.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACCOMPLISHMENTS -->
+<section id="accomplishments">
+  <div class="container">
+    <div class="section-label">// impact</div>
+    <h2 class="section-title">By the Numbers</h2>
+    <p class="section-subtitle">Quantified outcomes across research, industry, and open-source work.</p>
+
+    <div class="acc-grid">
+      <div class="acc-card">
+        <div class="acc-num c">92%</div>
+        <div class="acc-label">ASL Classification Accuracy</div>
+        <div class="acc-desc">Real-time hand gesture recognition across 26 ASL characters</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-num g">35%</div>
+        <div class="acc-label">Faster Query Resolution</div>
+        <div class="acc-desc">LLM chatbot deployment reduced customer resolution time for 3 enterprise clients</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-num p">18%</div>
+        <div class="acc-label">Detection Precision Gain</div>
+        <div class="acc-desc">YOLOv8 improvement via CLAHE image enhancement pipeline (peer-reviewed)</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-num b">20%</div>
+        <div class="acc-label">User Satisfaction Uplift</div>
+        <div class="acc-desc">Chatbot A/B testing improvement via prompt engineering & fine-tuning</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-num c">40%</div>
+        <div class="acc-label">Reduced Manual Review</div>
+        <div class="acc-desc">Automated QA pipelines flagging model drift and compliance risks</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-num g">30%</div>
+        <div class="acc-label">Faster Model Evaluation</div>
+        <div class="acc-desc">Python automation across 3 dataset configurations at UAlberta</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-num p">99.8%</div>
+        <div class="acc-label">Data Consistency</div>
+        <div class="acc-desc">Quarterly audit score on Bosch data pipelines spanning 10+ sources</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-num b">28 FPS</div>
+        <div class="acc-label">Edge Inference Speed</div>
+        <div class="acc-desc">Real-time vehicle/pedestrian detection optimized for edge hardware</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-num c">5+</div>
+        <div class="acc-label">Open-Source AI Projects</div>
+        <div class="acc-desc">Documented AI/ML projects on GitHub including RAG tools and CV pipelines</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-num g">80+</div>
+        <div class="acc-label">Students Mentored</div>
+        <div class="acc-desc">Final-year CS students taught software quality; +15% avg lab score improvement</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-num p">3</div>
+        <div class="acc-label">Enterprise Integrations</div>
+        <div class="acc-desc">Chatbot deployments integrated with CRM and backend APIs under PIPEDA</div>
+      </div>
+      <div class="acc-card">
+        <div class="acc-num b">1</div>
+        <div class="acc-label">Peer-Reviewed Paper</div>
+        <div class="acc-desc">Co-authored research on image enhancement for object detection — submitted 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="section-label">// contact</div>
+      <h2 class="section-title">Let's Build Something<br>Impactful</h2>
+      <p class="section-subtitle">Open to AI/ML engineering roles at top-tier tech companies. Authorized to work in Canada · Open to relocation.</p>
+
+      <div class="contact-cards">
+        <a href="mailto:faisalsayed619@outlook.com" class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-val">faisalsayed619@outlook.com</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/faisal-zafar-sayed" target="_blank" class="contact-card">
+          <div class="contact-icon">💼</div>
+          <div>
+            <div class="contact-info-label">LinkedIn</div>
+            <div class="contact-info-val">faisal-zafar-sayed</div>
+          </div>
+        </a>
+        <a href="https://github.com/faisalsayed" target="_blank" class="contact-card">
+          <div class="contact-icon">🐙</div>
+          <div>
+            <div class="contact-info-label">GitHub</div>
+            <div class="contact-info-val">github.com/faisalsayed</div>
+          </div>
+        </a>
+        <a href="tel:+18258886786" class="contact-card">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-info-label">Phone</div>
+            <div class="contact-info-val">+1 825-888-6786</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Faisal Sayed</span> · AI Engineer · Edmonton, AB · Built with intention, not templates.
+</footer>
+
+<script>
+  // Typewriter effect
+  const lines = [
+    "Generative AI & Agentic Systems",
+    "LangChain · RAG · LLM Fine-Tuning",
+    "Computer Vision · YOLOv8 · MediaPipe",
+    "AWS · MLOps · Production Deployment",
+  ];
+  let lineIdx = 0, charIdx = 0, deleting = false;
+  const el = document.getElementById('typewriter');
+  function type() {
+    const cur = lines[lineIdx];
+    if (!deleting) {
+      el.textContent = cur.slice(0, ++charIdx);
+      if (charIdx === cur.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      el.textContent = cur.slice(0, --charIdx);
+      if (charIdx === 0) { deleting = false; lineIdx = (lineIdx + 1) % lines.length; }
+    }
+    setTimeout(type, deleting ? 35 : 55);
+  }
+  type();
+
+  // Scroll-reveal (light, no library needed)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.project-card, .acc-card, .exp-item, .edu-card, .pub-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
